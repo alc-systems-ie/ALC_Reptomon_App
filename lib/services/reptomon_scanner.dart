@@ -18,14 +18,19 @@ class ReptomonScanner extends ChangeNotifier {
   List<ReptomonDevice> get devices => _devices.values.toList();
   bool get isScanning => _isScanning;
 
-  void startScan() {
+  Future<void> startScan() async {
     if (_isScanning) return;
+
+    // Wait for Bluetooth adapter to be ready (iOS needs this).
+    await FlutterBluePlus.adapterState
+        .where((state) => state == BluetoothAdapterState.on)
+        .first
+        .timeout(const Duration(seconds: 10), onTimeout: () => BluetoothAdapterState.on);
 
     _isScanning = true;
     _scanSubscription = FlutterBluePlus.onScanResults.listen(_onScanResults);
 
     FlutterBluePlus.startScan(
-      withMsd: [MsdFilter(0xFFFF)],
       continuousUpdates: true,
       androidScanMode: AndroidScanMode.lowLatency,
     );
@@ -52,6 +57,9 @@ class ReptomonScanner extends ChangeNotifier {
     for (final result in results) {
       final msd = result.advertisementData.manufacturerData;
       if (msd.isEmpty) continue;
+
+      // Debug: log what we receive.
+      debugPrint('BLE scan: ${result.device.remoteId} name=${result.advertisementData.advName} msd=$msd rssi=${result.rssi}');
 
       // flutter_blue_plus returns msd as Map<int, List<int>> keyed by company ID.
       final entry = msd.entries.first;
