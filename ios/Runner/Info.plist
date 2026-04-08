@@ -4,6 +4,10 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Frieda's Place scans for nearby Reptomon sensors to display temperature and humidity.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Frieda's Place scans for nearby Reptomon sensors to display temperature and humidity.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
