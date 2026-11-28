@@ -8,7 +8,7 @@
 PRODUCT_NAME = friedas_place
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = ie.alcsystems.friedasPlace
+PRODUCT_BUNDLE_IDENTIFIER = ie.alcsystems.tobysPlace
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 ie.alcsystems. All rights reserved.
