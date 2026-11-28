@@ -14,18 +14,18 @@ void main() {
       statusBarIconBrightness: Brightness.light,
     ),
   );
-  runApp(const FriedasPlaceApp());
+  runApp(const TobysPlaceApp());
 }
 
-class FriedasPlaceApp extends StatelessWidget {
-  const FriedasPlaceApp({super.key});
+class TobysPlaceApp extends StatelessWidget {
+  const TobysPlaceApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => ReptomonScanner(),
       child: MaterialApp(
-        title: "Frieda's Place",
+        title: "Toby's Place",
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           scaffoldBackgroundColor: const Color(0xFF1A2E1A),
